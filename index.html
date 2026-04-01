@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌿 はたけにっき</title>
+
+  <!-- iPhoneホーム画面向け -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="はたけにっき">
+  <meta name="theme-color" content="#C8EAF5">
+
+  <style>
+    :root {
+      --soil: #8B5E3C;
+      --soil-light: #A87050;
+      --grass: #5C9E3A;
+      --grass-light: #7BBF50;
+      --sky: #C8EAF5;
+      --cream: #FFF8E7;
+      --warm: #FDECC8;
+      --wood: #C8905A;
+      --wood-dark: #A0703A;
+      --text: #4A3728;
+      --text-light: #7A5C48;
+      --border: #DDD0B0;
+      --danger: #d9534f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      background: var(--sky);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 220px;
+      background: linear-gradient(180deg, #B8DEFF 0%, #C8EAF5 60%, #D8F0E8 100%);
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(100vh - 200px);
+      background: linear-gradient(180deg, #D4EAC0 0%, #C8E0B0 100%);
+      z-index: 0;
+    }
+
+    .clouds {
+      position: fixed;
+      top: 20px;
+      width: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 50px;
+      opacity: 0.85;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+    }
+
+    .cloud-1 { width: 100px; height: 30px; top: 20px; left: 8%; animation: drift 18s ease-in-out infinite; }
+    .cloud-1::before { width: 50px; height: 45px; top: -25px; left: 15px; }
+    .cloud-1::after { width: 35px; height: 35px; top: -18px; left: 40px; }
+    .cloud-2 { width: 130px; height: 35px; top: 50px; left: 35%; animation: drift 24s ease-in-out infinite 3s; }
+    .cloud-2::before { width: 65px; height: 55px; top: -32px; left: 20px; }
+    .cloud-2::after { width: 45px; height: 42px; top: -24px; left: 55px; }
+    .cloud-3 { width: 90px; height: 28px; top: 15px; right: 12%; animation: drift 20s ease-in-out infinite 6s; }
+    .cloud-3::before { width: 45px; height: 40px; top: -22px; left: 12px; }
+    .cloud-3::after { width: 30px; height: 30px; top: -15px; left: 38px; }
+
+    @keyframes drift {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(12px); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .header {
+      text-align: center;
+      padding: 24px 20px 16px;
+    }
+
+    .header-sign {
+      display: inline-block;
+      background: var(--wood);
+      border-radius: 16px;
+      padding: 12px 36px 14px;
+      position: relative;
+      box-shadow: 0 6px 0 var(--wood-dark), 0 8px 20px rgba(0, 0, 0, 0.15);
+      border: 3px solid var(--wood-dark);
+    }
+
+    .header-sign::before,
+    .header-sign::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      background: var(--wood-dark);
+      border-radius: 4px;
+      bottom: -28px;
+      height: 24px;
+    }
+
+    .header-sign::before { left: 30px; }
+    .header-sign::after { right: 30px; }
+
+    .header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #FFF8E0;
+      text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .header-sub {
+      font-size: 0.9rem;
+      color: #FFE8B0;
+      margin-top: 2px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin: 40px 0 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--wood);
+      border: 3px solid var(--wood-dark);
+      color: #FFF8E0;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 12px 12px 0 0;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      bottom: -4px;
+    }
+
+    .tab-btn.active {
+      background: var(--cream);
+      color: var(--text);
+      border-bottom-color: var(--cream);
+      bottom: 0;
+      box-shadow: 0 -4px 0 var(--wood) inset;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: var(--soil-light);
+      transform: translateY(-2px);
+    }
+
+    .panel {
+      background: var(--cream);
+      border: 3px solid var(--wood-dark);
+      border-radius: 0 20px 20px 20px;
+      padding: 28px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      display: none;
+    }
+
+    .panel.active { display: block; }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--soil);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, var(--wood) 0, var(--wood) 8px, transparent 8px, transparent 14px);
+      border-radius: 2px;
+    }
+
+    .field-settings {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      align-items: flex-end;
+    }
+
+    .field-control {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-control label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--soil);
+    }
+
+    .field-control input[type="number"] {
+      width: 80px;
+      padding: 8px 12px;
+      border: 3px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: white;
+      color: var(--text);
+      outline: none;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: 3px solid;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1;
+    }
+
+    .btn-primary {
+      background: var(--grass);
+      border-color: #3D7A25;
+      color: white;
+      box-shadow: 0 4px 0 #3D7A25;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #3D7A25; }
+    .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #3D7A25; }
+
+    .btn-secondary {
+      background: var(--warm);
+      border-color: var(--wood);
+      color: var(--soil);
+      box-shadow: 0 4px 0 var(--wood);
+    }
+
+    .btn-secondary:hover { transform: translateY(-2px); }
+    .btn-secondary:active { transform: translateY(2px); }
+
+    .btn-danger {
+      background: #fff0ef;
+      border-color: #d79c98;
+      color: var(--danger);
+      box-shadow: 0 4px 0 #d79c98;
+    }
+
+    .field-wrapper {
+      background: linear-gradient(135deg, #A8784A 0%, #8B5E3C 100%);
+      border: 5px solid #6B4020;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+
+    .field-grid {
+      display: grid;
+      gap: 5px;
+    }
+
+    .plot {
+      aspect-ratio: 1;
+      min-width: 55px;
+      min-height: 55px;
+      background: linear-gradient(135deg, #6B4B2A 0%, #5A3D1E 100%);
+      border: 2px solid #4A2F10;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+      font-size: 0.62rem;
+      text-align: center;
+      color: rgba(255, 220, 160, 0.7);
+      font-weight: 700;
+      padding: 4px;
+    }
+
+    .plot:hover {
+      background: linear-gradient(135deg, #8B6040 0%, #7A4E2A 100%);
+      transform: scale(1.06);
+      z-index: 5;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .plot.planted {
+      background: linear-gradient(135deg, #5C7A30 0%, #4A6520 100%);
+      border-color: #3A5010;
+      color: #fff;
+    }
+
+    .plot-emoji { font-size: 1.4rem; line-height: 1; }
+    .plot-name { font-size: 0.55rem; line-height: 1.2; max-width: 90%; word-break: break-all; }
+    .plot-photo-mini {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    .plot-note-mini {
+      font-size: 0.5rem;
+      line-height: 1.1;
+      color: #FFF7E8;
+      background: rgba(74, 55, 40, 0.55);
+      padding: 2px 4px;
+      border-radius: 6px;
+      max-width: 92%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 55, 40, 0.6);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--cream);
+      border: 4px solid var(--wood-dark);
+      border-radius: 24px;
+      padding: 28px;
+      max-width: 560px;
+      width: 92%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--soil);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .modal-section-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--soil);
+      margin: 14px 0 8px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-light);
+    }
+
+    .veggie-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .veggie-option {
+      background: white;
+      border: 3px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .veggie-option:hover {
+      border-color: var(--grass);
+      background: #F0FFF0;
+      transform: translateY(-2px);
+    }
+
+    .veggie-option.selected-v {
+      border-color: var(--grass);
+      background: #E8FFE0;
+      box-shadow: 0 0 0 2px var(--grass);
+    }
+
+    .v-emoji { font-size: 1.6rem; }
+    .v-name { font-size: 0.7rem; font-weight: 700; color: var(--soil); }
+    .empty-opt { border-style: dashed; background: #FFF5F5; }
+
+    .memo-textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      border: 3px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: white;
+      outline: none;
+    }
+
+    .photo-preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .photo-preview {
+      width: 88px;
+      height: 88px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 3px solid var(--border);
+      background: #fff;
+      display: none;
+    }
+
+    .photo-preview.show { display: block; }
+
+    .photo-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .helper-text {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .calendar-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--wood);
+      border: 3px solid var(--wood-dark);
+      border-radius: 14px;
+      padding: 4px 6px;
+      box-shadow: 0 4px 0 var(--wood-dark);
+    }
+
+    .month-nav button {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      color: #FFF8E0;
+    }
+
+    .month-nav button:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .month-nav span {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #FFF8E0;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .timeline {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 3px solid var(--border);
+      background: white;
+    }
+
+    .timeline-table {
+      width: 100%;
+      min-width: 700px;
+      border-collapse: collapse;
+    }
+
+    .timeline-table th {
+      background: linear-gradient(180deg, var(--grass-light), var(--grass));
+      color: white;
+      font-weight: 800;
+      padding: 10px 6px;
+      font-size: 0.85rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.3);
+      text-align: center;
+    }
+
+    .timeline-table th.veggie-col {
+      background: linear-gradient(180deg, var(--wood), var(--wood-dark));
+      width: 120px;
+      min-width: 120px;
+      text-align: left;
+      padding-left: 14px;
+    }
+
+    .timeline-table td {
+      padding: 8px 6px;
+      border-right: 1px solid #EEE;
+      border-bottom: 1px solid #EEE;
+      font-size: 0.8rem;
+      text-align: center;
+      vertical-align: middle;
+      height: 52px;
+    }
+
+    .timeline-table td.veggie-name-cell {
+      text-align: left;
+      padding-left: 14px;
+      font-weight: 700;
+      background: var(--warm);
+      color: var(--soil);
+      min-width: 120px;
+      border-right: 3px solid var(--border);
+    }
+
+    .task-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+      margin: 1px;
+    }
+
+    .task-planting { background: #D4EDDA; color: #1A6B35; border: 1.5px solid #A8D5B5; }
+    .task-thinning { background: #FFF3CD; color: #856404; border: 1.5px solid #FFE070; }
+    .task-fertilize { background: #E8D5C0; color: #7A4A20; border: 1.5px solid #C8A080; }
+    .task-stake { background: #D8E8FF; color: #1A4A8B; border: 1.5px solid #A0C0F0; }
+    .task-prune { background: #FFE0F0; color: #8B1A50; border: 1.5px solid #F0A0C0; }
+    .task-harvest { background: #FFE8D0; color: #8B4000; border: 1.5px solid #F0B080; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .veggie-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .veggie-card {
+      background: white;
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .veggie-card:hover {
+      border-color: var(--grass);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .veggie-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .veggie-card-emoji { font-size: 2.2rem; }
+    .veggie-card-title { font-size: 1.1rem; font-weight: 800; color: var(--soil); }
+    .veggie-card-season { font-size: 0.75rem; color: var(--text-light); margin-top: 2px; }
+    .task-timeline-mini { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 8px; }
+
+    .detail-card {
+      background: white;
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .detail-photo {
+      width: 100%;
+      max-width: 220px;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 3px solid var(--border);
+      background: #fff;
+      display: none;
+    }
+
+    .detail-photo.show { display: block; }
+
+    .detail-note {
+      white-space: pre-wrap;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .empty-note {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-light);
+      font-size: 1rem;
+    }
+
+    .footer-tools {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.6rem; }
+      .veggie-grid { grid-template-columns: repeat(3, 1fr); }
+      .panel { padding: 16px; }
+      .tab-btn { font-size: 0.85rem; padding: 8px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="clouds">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <div class="app">
+    <div class="header">
+      <div class="header-sign">
+        <h1>🌿 はたけにっき</h1>
+        <div class="header-sub">わたしのちいさな家庭菜園</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('field')">🌱 はたけ</button>
+      <button class="tab-btn" onclick="switchTab('calendar')">📅 カレンダー</button>
+      <button class="tab-btn" onclick="switchTab('veggies')">📖 野菜図鑑</button>
+    </div>
+
+    <div id="tab-field" class="panel active">
+      <div id="today-recommend" style="background:#F7FFF0;border:3px solid #A8D38A;border-radius:16px;padding:14px 16px;margin-bottom:18px;"></div>
+
+      <div class="section-title">🏡 はたけの設定</div>
+      <div class="field-settings">
+        <div class="field-control">
+          <label>よこ（列数）</label>
+          <input type="number" id="cols-input" value="5" min="1" max="10" />
+        </div>
+        <div class="field-control">
+          <label>たて（行数）</label>
+          <input type="number" id="rows-input" value="4" min="1" max="10" />
+        </div>
+        <button class="btn btn-primary" onclick="buildField()">🔨 はたけをつくる</button>
+        <button class="btn btn-secondary" onclick="clearField()">🧹 全部消す</button>
+      </div>
+
+      <div class="section-title">🌾 区画をタップして野菜を植えよう</div>
+      <div class="field-wrapper">
+        <div class="field-grid" id="field-grid"></div>
+      </div>
+
+      <div id="planted-summary"></div>
+      <div id="field-detail"></div>
+      <div id="harvest-notice" style="margin-top:16px;"></div>
+
+      <div class="footer-tools">
+        <button class="btn btn-secondary" onclick="exportBackup()">💾 バックアップを書き出す</button>
+        <label class="btn btn-secondary" style="display:inline-flex;align-items:center;gap:8px;">
+          📂 バックアップを読み込む
+          <input type="file" id="backup-input" accept=".json,application/json" style="display:none;">
+        </label>
+      </div>
+      <div class="helper-text">※ 念のため、たまにバックアップを書き出しておくと安心です。</div>
+    </div>
+
+    <div id="tab-calendar" class="panel">
+      <div class="section-title">📅 お世話カレンダー</div>
+      <div class="calendar-controls">
+        <div class="month-nav">
+          <button onclick="changeMonth(-1)">◀</button>
+          <span id="current-month-label">1月</span>
+          <button onclick="changeMonth(1)">▶</button>
+        </div>
+        <div style="font-size:0.85rem;color:var(--text-light)">植えた野菜のお世話スケジュールです</div>
+      </div>
+      <div class="timeline">
+        <table class="timeline-table" id="timeline-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="legend" id="calendar-legend"></div>
+    </div>
+
+    <div id="tab-veggies" class="panel">
+      <div class="section-title">📖 野菜図鑑</div>
+      <div class="veggie-cards" id="veggie-cards"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-title">🌱 区画の記録</div>
+
+      <div class="modal-section-label">野菜をえらぶ</div>
+      <div class="veggie-grid" id="veggie-picker-grid"></div>
+
+      <div class="modal-section-label">写真</div>
+      <input type="file" id="photo-input" accept="image/*" />
+      <div class="photo-preview-wrap">
+        <img id="photo-preview" class="photo-preview" alt="写真プレビュー" />
+      </div>
+      <div class="photo-actions">
+        <button class="btn btn-secondary" type="button" onclick="removePhoto()">🗑 写真を消す</button>
+      </div>
+      <div class="helper-text">端末内の写真をこの区画用に保存できます。</div>
+
+      <div class="modal-section-label">メモ</div>
+      <textarea id="memo-input" class="memo-textarea" placeholder="例：4/1 苗を植えた。朝は元気。支柱を追加したい。"></textarea>
+      <div class="photo-actions">
+        <button class="btn btn-primary" type="button" onclick="savePlotExtras()">💾 写真とメモを保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VEGGIES = [
+      { id: 'tomato', name: 'トマト', emoji: '🍅', season: '春〜夏', color: '#FF6B6B', tasks: { planting: [4, 5], fertilize: [5, 6, 7], stake: [5, 6], prune: [5, 6, 7, 8], harvest: [7, 8, 9] } },
+      { id: 'cucumber', name: 'キュウリ', emoji: '🥒', season: '春〜夏', color: '#6BBF6B', tasks: { planting: [4, 5], fertilize: [5, 6, 7], stake: [5, 6], harvest: [6, 7, 8] } },
+      { id: 'eggplant', name: 'ナス', emoji: '🍆', season: '春〜夏', color: '#9B59B6', tasks: { planting: [5, 6], fertilize: [6, 7, 8], prune: [7], harvest: [7, 8, 9] } },
+      { id: 'pepper', name: 'ピーマン', emoji: '🫑', season: '春〜夏', color: '#27AE60', tasks: { planting: [5, 6], fertilize: [6, 7, 8], harvest: [7, 8, 9] } },
+      { id: 'pumpkin', name: 'カボチャ', emoji: '🎃', season: '春〜夏', color: '#E67E22', tasks: { planting: [4, 5], fertilize: [5, 6], harvest: [7, 8] } },
+      { id: 'corn', name: 'トウモロコシ', emoji: '🌽', season: '春〜夏', color: '#F1C40F', tasks: { planting: [4, 5], thinning: [5], fertilize: [6], stake: [6], harvest: [7, 8] } },
+      { id: 'okra', name: 'オクラ', emoji: '🥬', season: '夏', color: '#2ECC71', tasks: { planting: [5, 6], fertilize: [6, 7], harvest: [7, 8, 9] } },
+      { id: 'sweetpotato', name: 'サツマイモ', emoji: '🍠', season: '春〜秋', color: '#E07B54', tasks: { planting: [5, 6], fertilize: [7], harvest: [9, 10] } },
+      { id: 'edamame', name: '枝豆', emoji: '🫘', season: '春〜夏', color: '#8DB855', tasks: { planting: [4, 5, 6], thinning: [5, 6], fertilize: [6], harvest: [7, 8, 9] } },
+      { id: 'radish', name: 'ダイコン', emoji: '🥬', season: '秋〜冬', color: '#ECF0F1', tasks: { planting: [9, 10], thinning: [10], fertilize: [10, 11], harvest: [11, 12, 1] } },
+      { id: 'carrot', name: 'ニンジン', emoji: '🥕', season: '秋〜冬', color: '#E67E22', tasks: { planting: [8, 9, 10], thinning: [9, 10, 11], fertilize: [10], harvest: [11, 12] } },
+      { id: 'spinach', name: 'ホウレンソウ', emoji: '🥬', season: '秋〜春', color: '#27AE60', tasks: { planting: [9, 10, 3, 4], thinning: [10, 11, 4], harvest: [11, 12, 1, 5] } },
+      { id: 'komatsuna', name: 'コマツナ', emoji: '🌿', season: '春・秋', color: '#16A085', tasks: { planting: [3, 4, 9, 10], thinning: [4, 10, 11], harvest: [5, 6, 11, 12] } },
+      { id: 'chinese-cabbage', name: 'ハクサイ', emoji: '🥬', season: '秋〜冬', color: '#A9CCA4', tasks: { planting: [8, 9], fertilize: [9, 10, 11], harvest: [11, 12, 1] } },
+      { id: 'broccoli', name: 'ブロッコリー', emoji: '🥦', season: '秋〜冬', color: '#1E8449', tasks: { planting: [8, 9, 10], fertilize: [9, 10, 11], harvest: [11, 12, 1, 2] } },
+      { id: 'cauliflower', name: 'カリフラワー', emoji: '🥦', season: '秋〜冬', color: '#F8C9A0', tasks: { planting: [8, 9, 10], fertilize: [9, 10, 11], harvest: [11, 12, 1, 2] } },
+      { id: 'cabbage', name: 'キャベツ', emoji: '🥬', season: '秋〜春', color: '#A8E063', tasks: { planting: [8, 9, 10], fertilize: [9, 10, 11], harvest: [11, 12, 1, 2] } },
+      { id: 'leek', name: 'ネギ', emoji: '🧅', season: '通年', color: '#E8F5A0', tasks: { planting: [3, 4, 9, 10], fertilize: [5, 6, 10, 11], harvest: [6, 7, 11, 12, 1] } },
+      { id: 'lettuce', name: 'レタス', emoji: '🥗', season: '春・秋', color: '#7FC87A', tasks: { planting: [3, 4, 9, 10], thinning: [4, 10], harvest: [5, 6, 11, 12] } },
+      { id: 'shiso', name: 'シソ', emoji: '🌿', season: '春〜夏', color: '#82C341', tasks: { planting: [4, 5, 6], thinning: [5], harvest: [6, 7, 8, 9] } },
+      { id: 'basil', name: 'バジル', emoji: '🌿', season: '春〜夏', color: '#3AAB5C', tasks: { planting: [5, 6], prune: [6, 7, 8], harvest: [6, 7, 8, 9] } },
+      { id: 'parsley', name: 'パセリ', emoji: '🌿', season: '春・秋', color: '#2ECC71', tasks: { planting: [3, 4, 9, 10], harvest: [5, 6, 7, 10, 11] } },
+      { id: 'potato', name: 'ジャガイモ', emoji: '🥔', season: '春・秋', color: '#C8A87A', tasks: { planting: [2, 3, 8, 9], fertilize: [3, 4, 9, 10], harvest: [5, 6, 11] } },
+      { id: 'onion', name: 'タマネギ', emoji: '🧅', season: '秋〜春', color: '#C8905A', tasks: { planting: [10, 11], fertilize: [12, 2, 3], harvest: [5, 6] } },
+      { id: 'garlic', name: 'ニンニク', emoji: '🧄', season: '秋〜春', color: '#F0E0B0', tasks: { planting: [10, 11], fertilize: [3, 4], harvest: [5, 6] } },
+      { id: 'pea', name: 'エンドウ', emoji: '🫛', season: '秋〜春', color: '#90C840', tasks: { planting: [10, 11], stake: [12, 1, 2], harvest: [4, 5, 6] } },
+      { id: 'bean', name: 'インゲン', emoji: '🫘', season: '春〜夏', color: '#78C878', tasks: { planting: [4, 5, 6], stake: [5, 6], harvest: [6, 7, 8] } },
+      { id: 'strawberry', name: 'イチゴ', emoji: '🍓', season: '秋〜春', color: '#FF4B6B', tasks: { planting: [9, 10, 11], fertilize: [10, 2, 3], harvest: [4, 5, 6] } },
+      { id: 'melon', name: 'ミニメロン', emoji: '🍈', season: '春〜夏', color: '#90D090', tasks: { planting: [4, 5], fertilize: [5, 6], stake: [5], prune: [5, 6], harvest: [7, 8] } },
+      { id: 'watermelon', name: 'スイカ', emoji: '🍉', season: '春〜夏', color: '#F04040', tasks: { planting: [4, 5], fertilize: [5, 6], prune: [5, 6], harvest: [7, 8] } }
+    ];
+
+    const TASK_INFO = {
+      planting: { label: '植え付け', emoji: '🌱', cls: 'task-planting' },
+      thinning: { label: '間引き', emoji: '✂️', cls: 'task-thinning' },
+      fertilize: { label: '追肥', emoji: '💩', cls: 'task-fertilize' },
+      stake: { label: '支柱立て', emoji: '🪵', cls: 'task-stake' },
+      prune: { label: 'わき芽取り', emoji: '🌿', cls: 'task-prune' },
+      harvest: { label: '収穫', emoji: '🧺', cls: 'task-harvest' }
+    };
+
+    const MONTHS = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+    const STORAGE_KEY = 'hatake-nikki-save-v3';
+
+    let fieldRows = 4;
+    let fieldCols = 5;
+    let plotData = {};
+    let selectedPlot = null;
+    let currentMonth = new Date().getMonth();
+    let tempPhotoData = null;
+
+    function saveAppState() {
+      const state = { fieldRows, fieldCols, plotData, currentMonth };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const state = JSON.parse(raw);
+        fieldRows = state.fieldRows || 4;
+        fieldCols = state.fieldCols || 5;
+        plotData = state.plotData || {};
+        currentMonth = typeof state.currentMonth === 'number' ? state.currentMonth : new Date().getMonth();
+      } catch (error) {
+        console.warn('保存データの読み込みに失敗しました', error);
+      }
+    }
+
+    function normalizePlotData() {
+      for (const key in plotData) {
+        const value = plotData[key];
+        if (typeof value === 'string') {
+          plotData[key] = value ? { vegId: value, note: '', photo: '' } : null;
+        } else if (value && typeof value === 'object') {
+          plotData[key] = {
+            vegId: value.vegId || value.id || null,
+            note: value.note || '',
+            photo: value.photo || ''
+          };
+        }
+      }
+    }
+
+    function getPlotRecord(key) {
+      const value = plotData[key];
+      if (!value) return { vegId: null, note: '', photo: '' };
+      if (typeof value === 'string') return { vegId: value, note: '', photo: '' };
+      return { vegId: value.vegId || null, note: value.note || '', photo: value.photo || '' };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      const idx = ['field', 'calendar', 'veggies'].indexOf(name);
+      document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+      if (name === 'calendar') renderCalendar();
+      if (name === 'veggies') renderVeggieCards();
+    }
+
+    function buildField() {
+      fieldRows = Math.min(10, Math.max(1, parseInt(document.getElementById('rows-input').value, 10) || 4));
+      fieldCols = Math.min(10, Math.max(1, parseInt(document.getElementById('cols-input').value, 10) || 5));
+      const newData = {};
+      for (let r = 0; r < fieldRows; r += 1) {
+        for (let c = 0; c < fieldCols; c += 1) {
+          const key = `${r}-${c}`;
+          newData[key] = plotData[key] || null;
+        }
+      }
+      plotData = newData;
+      renderField();
+      saveAppState();
+    }
+
+    function clearField() {
+      if (!confirm('はたけの記録を全部消しますか？')) return;
+      for (const k in plotData) plotData[k] = null;
+      renderField();
+      saveAppState();
+    }
+
+    function renderField() {
+      const grid = document.getElementById('field-grid');
+      const size = Math.max(55, Math.min(80, Math.floor((Math.min(window.innerWidth, 1100) - 80) / fieldCols)));
+      grid.style.gridTemplateColumns = `repeat(${fieldCols}, ${size}px)`;
+      grid.innerHTML = '';
+
+      for (let r = 0; r < fieldRows; r += 1) {
+        for (let c = 0; c < fieldCols; c += 1) {
+          const key = `${r}-${c}`;
+          const record = getPlotRecord(key);
+          const veg = record.vegId ? VEGGIES.find(v => v.id === record.vegId) : null;
+          const div = document.createElement('div');
+          div.className = 'plot' + (veg ? ' planted' : '');
+          div.style.width = `${size}px`;
+          div.style.height = `${size}px`;
+
+          if (veg) {
+            div.innerHTML = [
+              `<span class="plot-emoji">${veg.emoji}</span>`,
+              record.photo ? `<img class="plot-photo-mini" src="${record.photo}" alt="${veg.name}の写真">` : '',
+              `<span class="plot-name">${veg.name}</span>`,
+              record.note ? `<span class="plot-note-mini">${escapeHtml(record.note)}</span>` : ''
+            ].join('');
+          } else {
+            div.innerHTML = '<span style="font-size:0.6rem;opacity:0.5">＋</span>';
+          }
+
+          div.onclick = () => openModal(key);
+          grid.appendChild(div);
+        }
+      }
+
+      renderPlantedSummary();
+      renderFieldDetail();
+    }
+
+    function renderTodayRecommend() {
+      const month = new Date().getMonth() + 1;
+      const recommended = VEGGIES.filter(v => (v.tasks.planting || []).includes(month)).slice(0, 6);
+      const el = document.getElementById('today-recommend');
+      if (!recommended.length) {
+        el.innerHTML = '<div style="font-weight:800;color:var(--soil);margin-bottom:6px;">🌤 今日植えやすい野菜</div><div style="color:var(--text-light);font-size:0.9rem;">今月おすすめの野菜データはありません。</div>';
+        return;
+      }
+
+      const chips = recommended.map(v => {
+        return `<div style="background:white;border:2px solid ${v.color};border-radius:18px;padding:6px 12px;font-size:0.85rem;font-weight:700;display:flex;align-items:center;gap:6px;"><span>${v.emoji}</span><span>${v.name}</span></div>`;
+      }).join('');
+
+      el.innerHTML = `
+        <div style="font-weight:800;color:var(--soil);margin-bottom:8px;">🌤 今月、広島で植えやすい野菜</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">${chips}</div>
+        <div style="margin-top:8px;color:var(--text-light);font-size:0.8rem;">※ 家庭菜園向けの目安として、広島の平地を想定したざっくりカレンダーです。</div>
+      `;
+    }
+
+    function renderHarvestNotice() {
+      const planted = getPlantedVeggies();
+      const month = new Date().getMonth() + 1;
+      const nextMonth = month === 12 ? 1 : month + 1;
+      const soon = planted.filter(v => (v.tasks.harvest || []).includes(month) || (v.tasks.harvest || []).includes(nextMonth));
+      const el = document.getElementById('harvest-notice');
+
+      if (!soon.length) {
+        el.innerHTML = '<div style="background:#FFF9EE;border:3px solid #E6C78A;border-radius:16px;padding:14px 16px;"><div style="font-weight:800;color:var(--soil);margin-bottom:6px;">🧺 収穫おしらせ</div><div style="color:var(--text-light);font-size:0.9rem;">今のところ、近いうちに収穫期を迎える野菜は登録されていません。</div></div>';
+        return;
+      }
+
+      const chips = soon.map(v => {
+        return `<div style="background:white;border:2px solid ${v.color};border-radius:18px;padding:6px 12px;font-size:0.85rem;font-weight:700;display:flex;align-items:center;gap:6px;"><span>${v.emoji}</span><span>${v.name}</span><span style="color:var(--text-light);font-size:0.75rem;">収穫期</span></div>`;
+      }).join('');
+
+      el.innerHTML = `
+        <div style="background:#FFF9EE;border:3px solid #E6C78A;border-radius:16px;padding:14px 16px;">
+          <div style="font-weight:800;color:var(--soil);margin-bottom:8px;">🧺 収穫おしらせ</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">${chips}</div>
+        </div>
+      `;
+    }
+
+    function renderPlantedSummary() {
+      const planted = {};
+      for (const key in plotData) {
+        const record = getPlotRecord(key);
+        if (record.vegId) planted[record.vegId] = (planted[record.vegId] || 0) + 1;
+      }
+
+      const el = document.getElementById('planted-summary');
+      if (!Object.keys(planted).length) {
+        el.innerHTML = '';
+        renderHarvestNotice();
+        return;
+      }
+
+      const chips = Object.entries(planted).map(([id, cnt]) => {
+        const v = VEGGIES.find(x => x.id === id);
+        return `<div style="background:white;border:2.5px solid ${v.color};border-radius:20px;padding:6px 14px;display:flex;align-items:center;gap:6px;font-size:0.85rem;font-weight:700;"><span>${v.emoji}</span><span>${v.name}</span><span style="background:${v.color};color:white;border-radius:10px;padding:1px 7px;font-size:0.75rem;">${cnt}株</span></div>`;
+      }).join('');
+
+      el.innerHTML = `<div class="section-title" style="margin-top:12px">🌾 いま植えているもの</div><div style="display:flex;flex-wrap:wrap;gap:8px;">${chips}</div>`;
+      renderHarvestNotice();
+    }
+
+    function renderFieldDetail() {
+      const container = document.getElementById('field-detail');
+      const entries = Object.keys(plotData)
+        .map(key => ({ key, record: getPlotRecord(key) }))
+        .filter(item => item.record.vegId && (item.record.note || item.record.photo));
+
+      if (!entries.length) {
+        container.innerHTML = '';
+        return;
+      }
+
+      const cards = entries.map(({ key, record }) => {
+        const veg = VEGGIES.find(v => v.id === record.vegId);
+        const photoHtml = record.photo ? `<img class="detail-photo show" src="${record.photo}" alt="${veg ? veg.name : '野菜'}の写真">` : '';
+        const noteHtml = record.note ? `<div class="detail-note" style="margin-top:${record.photo ? '10px' : '0'};">${escapeHtml(record.note)}</div>` : '<div class="helper-text">メモはありません。</div>';
+        return `<div class="detail-card"><div style="font-weight:800;color:var(--soil);margin-bottom:10px;">${veg ? `${veg.emoji} ${veg.name}` : '記録'} <span style="font-size:0.78rem;color:var(--text-light);">区画 ${key.replace('-', ' - ')}</span></div>${photoHtml}${noteHtml}</div>`;
+      }).join('');
+
+      container.innerHTML = `<div class="section-title" style="margin-top:16px">📝 写真とメモ</div><div class="detail-grid">${cards}</div>`;
+    }
+
+    function openModal(plotKey) {
+      selectedPlot = plotKey;
+      const record = getPlotRecord(plotKey);
+      tempPhotoData = record.photo || null;
+      const current = record.vegId;
+
+      let html = '<div class="veggie-option empty-opt" onclick="selectVeggie(null)"><span class="v-emoji">❌</span><span class="v-name">何も植えない</span></div>';
+      html += VEGGIES.map(v => {
+        const selectedClass = current === v.id ? ' selected-v' : '';
+        return `<div class="veggie-option${selectedClass}" onclick="selectVeggie('${v.id}')"><span class="v-emoji">${v.emoji}</span><span class="v-name">${v.name}</span></div>`;
+      }).join('');
+
+      document.getElementById('veggie-picker-grid').innerHTML = html;
+      document.getElementById('memo-input').value = record.note || '';
+
+      const preview = document.getElementById('photo-preview');
+      if (record.photo) {
+        preview.src = record.photo;
+        preview.classList.add('show');
+      } else {
+        preview.removeAttribute('src');
+        preview.classList.remove('show');
+      }
+
+      document.getElementById('photo-input').value = '';
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+      selectedPlot = null;
+      tempPhotoData = null;
+    }
+
+    function selectVeggie(id) {
+      if (selectedPlot === null) return;
+      const current = getPlotRecord(selectedPlot);
+      if (id === null) {
+        plotData[selectedPlot] = null;
+      } else {
+        plotData[selectedPlot] = {
+          vegId: id,
+          note: current.note || '',
+          photo: current.photo || ''
+        };
+      }
+      renderField();
+      saveAppState();
+      openModal(selectedPlot);
+    }
+
+    function savePlotExtras() {
+      if (selectedPlot === null) return;
+      const current = getPlotRecord(selectedPlot);
+      if (!current.vegId) {
+        alert('先に野菜を選んでください。');
+        return;
+      }
+      plotData[selectedPlot] = {
+        vegId: current.vegId,
+        note: document.getElementById('memo-input').value.trim(),
+        photo: tempPhotoData || ''
+      };
+      saveAppState();
+      renderField();
+      closeModal();
+    }
+
+    function removePhoto() {
+      tempPhotoData = null;
+      const preview = document.getElementById('photo-preview');
+      preview.removeAttribute('src');
+      preview.classList.remove('show');
+      document.getElementById('photo-input').value = '';
+    }
+
+    function changeMonth(delta) {
+      currentMonth = (currentMonth + delta + 12) % 12;
+      document.getElementById('current-month-label').textContent = MONTHS[currentMonth];
+      renderCalendar();
+      saveAppState();
+    }
+
+    function getPlantedVeggies() {
+      const ids = new Set(
+        Object.keys(plotData)
+          .map(key => getPlotRecord(key).vegId)
+          .filter(Boolean)
+      );
+      return VEGGIES.filter(v => ids.has(v.id));
+    }
+
+    function renderCalendar() {
+      const planted = getPlantedVeggies();
+      const thead = document.querySelector('#timeline-table thead');
+      const tbody = document.querySelector('#timeline-table tbody');
+      const months = [];
+      for (let i = -1; i <= 2; i += 1) months.push((currentMonth + i + 12) % 12);
+
+      let hHtml = '<tr><th class="veggie-col">🌱 野菜</th>';
+      months.forEach(m => {
+        const highlight = m === currentMonth ? 'background:linear-gradient(180deg,#E8A020,#C07010);' : '';
+        hHtml += `<th style="${highlight}">${MONTHS[m]}</th>`;
+      });
+      hHtml += '</tr>';
+      thead.innerHTML = hHtml;
+
+      if (!planted.length) {
+        tbody.innerHTML = `<tr><td colspan="${months.length + 1}"><div class="empty-note">🌾<br>はたけに野菜を植えてね！</div></td></tr>`;
+        renderLegend();
+        return;
+      }
+
+      tbody.innerHTML = planted.map(veg => {
+        const cells = months.map(m => {
+          const mn = m + 1;
+          const pills = Object.entries(veg.tasks)
+            .filter(([, list]) => list.includes(mn))
+            .map(([taskKey]) => `<div class="task-pill ${TASK_INFO[taskKey].cls}">${TASK_INFO[taskKey].emoji} ${TASK_INFO[taskKey].label}</div>`)
+            .join('');
+          return `<td>${pills}</td>`;
+        }).join('');
+        return `<tr><td class="veggie-name-cell"><span style="font-size:1.3rem">${veg.emoji}</span> ${veg.name}</td>${cells}</tr>`;
+      }).join('');
+
+      renderLegend();
+    }
+
+    function renderLegend() {
+      document.getElementById('calendar-legend').innerHTML =
+        '<div style="font-weight:700;font-size:0.85rem;color:var(--soil)">凡例：</div>' +
+        Object.entries(TASK_INFO).map(([, v]) => `<div class="task-pill ${v.cls}">${v.emoji} ${v.label}</div>`).join('');
+    }
+
+    function renderVeggieCards() {
+      document.getElementById('veggie-cards').innerHTML = VEGGIES.map(veg => {
+        const tasks = Object.entries(veg.tasks).map(([key, months]) => {
+          return `<div class="task-pill ${TASK_INFO[key].cls}">${TASK_INFO[key].emoji} ${TASK_INFO[key].label}: ${months.map(m => `${m}月`).join(' ')}</div>`;
+        }).join('');
+
+        return `<div class="veggie-card" style="border-top:5px solid ${veg.color};"><div class="veggie-card-header"><span class="veggie-card-emoji">${veg.emoji}</span><div><div class="veggie-card-title">${veg.name}</div><div class="veggie-card-season">🌤 ${veg.season}</div></div></div><div class="task-timeline-mini">${tasks}</div></div>`;
+      }).join('');
+    }
+
+    function exportBackup() {
+      const state = { fieldRows, fieldCols, plotData, currentMonth, exportedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const date = new Date();
+      const stamp = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+      a.href = url;
+      a.download = `hatake-nikki-backup-${stamp}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const state = JSON.parse(e.target.result);
+          fieldRows = state.fieldRows || 4;
+          fieldCols = state.fieldCols || 5;
+          plotData = state.plotData || {};
+          currentMonth = typeof state.currentMonth === 'number' ? state.currentMonth : new Date().getMonth();
+          normalizePlotData();
+          document.getElementById('rows-input').value = fieldRows;
+          document.getElementById('cols-input').value = fieldCols;
+          document.getElementById('current-month-label').textContent = MONTHS[currentMonth];
+          renderTodayRecommend();
+          renderField();
+          renderCalendar();
+          renderVeggieCards();
+          saveAppState();
+          alert('バックアップを読み込みました。');
+        } catch (err) {
+          alert('バックアップの読み込みに失敗しました。');
+          console.error(err);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    document.getElementById('modal').addEventListener('click', function(event) {
+      if (event.target === this) closeModal();
+    });
+
+    document.getElementById('photo-input').addEventListener('change', function(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        tempPhotoData = e.target.result;
+        const preview = document.getElementById('photo-preview');
+        preview.src = tempPhotoData;
+        preview.classList.add('show');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('backup-input').addEventListener('change', function(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      importBackup(file);
+      event.target.value = '';
+    });
+
+    loadAppState();
+    normalizePlotData();
+    document.getElementById('rows-input').value = fieldRows;
+    document.getElementById('cols-input').value = fieldCols;
+    document.getElementById('current-month-label').textContent = MONTHS[currentMonth];
+    renderTodayRecommend();
+    buildField();
+    renderCalendar();
+    renderVeggieCards();
+    window.addEventListener('resize', renderField);
+  </script>
+</body>
+</html>
